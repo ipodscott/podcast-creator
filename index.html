@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create and manage podcast RSS feeds">
+    <meta name="theme-color" content="#6366f1">
+    <title>Podcast Feed Builder</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/assets/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="header-left">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+                <h1>Podcast Feed Builder</h1>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="icon-btn" title="Toggle theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="action-group">
+                <button id="importBtn" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" x2="12" y1="15" y2="3"/>
+                    </svg>
+                    Import Feed
+                </button>
+                <button id="exportBtn" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" x2="12" y1="3" y2="15"/>
+                    </svg>
+                    Export Feed
+                </button>
+                <input type="file" id="importFile" accept=".xml,.rss" style="display: none;">
+            </div>
+        </div>
+
+        <!-- Feed Settings Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Feed Settings</h2>
+                <button id="toggleFeedSettings" class="toggle-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="feedSettingsContent" class="section-content">
+                <form id="feedSettingsForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feedTitle">Podcast Title *</label>
+                            <input type="text" id="feedTitle" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedLink">Website URL *</label>
+                            <input type="url" id="feedLink" name="link" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedDescription">Description *</label>
+                        <textarea id="feedDescription" name="description" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feedAuthor">Author</label>
+                            <input type="text" id="feedAuthor" name="author">
+                        </div>
+                        <div class="form-group">
+                            <label for="feedEmail">Email (Optional)</label>
+                            <input type="email" id="feedEmail" name="email" placeholder="podcast@example.com">
+                            <small>Contact email for iTunes</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feedLanguage">Language</label>
+                            <select id="feedLanguage" name="language">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="it">Italian</option>
+                                <option value="pt">Portuguese</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedUrl">Feed URL (Optional)</label>
+                            <input type="url" id="feedUrl" name="feedUrl" placeholder="https://example.com/feed.xml">
+                            <small>Public URL where this feed will be hosted</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feedCategory">Category</label>
+                            <select id="feedCategory" name="category">
+                                <option value="Arts">Arts</option>
+                                <option value="Business">Business</option>
+                                <option value="Comedy">Comedy</option>
+                                <option value="Education">Education</option>
+                                <option value="News">News</option>
+                                <option value="Technology">Technology</option>
+                                <option value="True Crime">True Crime</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedExplicit">Explicit Content</label>
+                            <select id="feedExplicit" name="explicit">
+                                <option value="false">No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feedSubcategory">Subcategory (Optional)</label>
+                            <select id="feedSubcategory" name="subcategory">
+                                <option value="">None</option>
+                                <option value="Courses">Courses</option>
+                                <option value="How To">How To</option>
+                                <option value="Self-Improvement">Self-Improvement</option>
+                                <option value="Language Learning">Language Learning</option>
+                            </select>
+                            <small>Recommended for better podcast discovery</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedImage">Artwork URL</label>
+                        <input type="url" id="feedImage" name="image" placeholder="https://example.com/artwork.jpg">
+                        <small>Recommended: 1400x1400 to 3000x3000 pixels, JPG or PNG</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Save Feed Settings</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Episodes Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Episodes</h2>
+                <button id="addEpisodeBtn" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" x2="12" y1="5" y2="19"/>
+                        <line x1="5" x2="19" y1="12" y2="12"/>
+                    </svg>
+                    Add Episode
+                </button>
+            </div>
+            <div class="section-content">
+                <div id="episodesList" class="episodes-list">
+                    <!-- Episodes will be dynamically inserted here -->
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <line x1="9" x2="15" y1="9" y2="9"/>
+                            <line x1="9" x2="15" y1="15" y2="15"/>
+                        </svg>
+                        <p>No episodes yet. Click "Add Episode" to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Episode Modal -->
+    <div id="episodeModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Episode</h2>
+                <button class="close-btn" id="closeModal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" x2="6" y1="6" y2="18"/>
+                        <line x1="6" x2="18" y1="6" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="episodeForm">
+                <input type="hidden" id="episodeId" name="id">
+
+                <div class="form-group">
+                    <label for="episodeTitle">Episode Title *</label>
+                    <input type="text" id="episodeTitle" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="episodeDescription">Description *</label>
+                    <textarea id="episodeDescription" name="description" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="episodeAudioUrl">Media URL *</label>
+                    <input type="url" id="episodeAudioUrl" name="audioUrl" required placeholder="https://example.com/episode.mp3">
+                    <small>Direct link to MP3, M4A, or video file</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="episodeLink">Episode Link (Optional)</label>
+                        <input type="url" id="episodeLink" name="link" placeholder="https://yoursite.com/episodes/1">
+                        <small>Link to episode page on your website</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="episodeFileSize">File Size (Optional)</label>
+                        <input type="number" id="episodeFileSize" name="fileSize" placeholder="0" min="0">
+                        <small>File size in bytes (for RSS validation)</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="episodePubDate">Publish Date *</label>
+                        <input type="datetime-local" id="episodePubDate" name="pubDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="episodeDuration">Duration</label>
+                        <input type="text" id="episodeDuration" name="duration" placeholder="HH:MM:SS">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="episodeSeason">Season (Optional)</label>
+                        <input type="number" id="episodeSeason" name="season" min="1" placeholder="1">
+                        <small>For episodic podcasts</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="episodeNumber">Episode Number (Optional)</label>
+                        <input type="number" id="episodeNumber" name="episodeNumber" min="1" placeholder="1">
+                        <small>Episode number within the season</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="episodeGuid">GUID</label>
+                    <input type="text" id="episodeGuid" name="guid" placeholder="Auto-generated if empty">
+                    <small>Unique identifier for this episode</small>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEpisode">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Episode</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="/js/storage.js"></script>
+    <script src="/js/feed-manager.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

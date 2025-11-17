@@ -1,0 +1,18 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#6366f1" rx="80"/>
+
+  <!-- Microphone Icon -->
+  <g transform="translate(256, 256)">
+    <!-- Microphone body -->
+    <rect x="-40" y="-120" width="80" height="160" rx="40" fill="white"/>
+
+    <!-- Microphone stand -->
+    <line x1="0" y1="40" x2="0" y2="140" stroke="white" stroke-width="16" stroke-linecap="round"/>
+    <line x1="-60" y1="140" x2="60" y2="140" stroke="white" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- Sound waves -->
+    <path d="M -120 -40 Q -140 0 -120 40" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 120 -40 Q 140 0 120 40" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>
